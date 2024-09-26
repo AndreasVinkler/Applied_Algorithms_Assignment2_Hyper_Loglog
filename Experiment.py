@@ -42,6 +42,7 @@ def benchmark(algorithm: str, method: str)-> \
             input: list[int] = INPUT_DATA[i][n]
             result_n.append((n,algorithm(n,input)))
             results += result_n
+    return results
    
     
 
@@ -56,6 +57,13 @@ if __name__ == "main":
         writer = csv.DictWriter(f,fieldnames=["setMethod", "n","time"])
         writer.writeheader()
     results: List[Tuple[int,float]]=\
-        benchmark(distinctElements, "python3")
+        benchmark("SetMethod", "jar")
+    for n,t in results:
+        writer.writerow({
+            "algorithm": "SetMethod",
+            "n": n,
+            "time" : t
+        })
+            
     
     
