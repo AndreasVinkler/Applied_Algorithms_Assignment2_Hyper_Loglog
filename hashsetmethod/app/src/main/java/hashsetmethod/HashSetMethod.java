@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.Scanner;
 
 public class HashSetMethod {
+    //the method returning the real number of distinct elements
   public static void main(String[] args) {
         int[] input = readData();
         int output = countDistinct(input);
