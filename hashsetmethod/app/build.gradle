@@ -28,3 +28,9 @@ application {
     // Define the main class for the application.
     mainClass = 'hashsetmethod.HashSetMethod'
 }
+
+jar {
+    manifest {
+        attributes 'Main-Class': 'hashsetmethod.HashSetMethod'
+    }
+}

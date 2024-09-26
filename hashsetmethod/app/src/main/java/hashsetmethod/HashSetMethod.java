@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.Scanner;
 
 public class HashSetMethod {
+    
   public static void main(String[] args) {
         int[] input = readData();
         int output = countDistinct(input);
