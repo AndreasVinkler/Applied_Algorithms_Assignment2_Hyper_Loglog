@@ -1,3 +1,5 @@
+package SetMethod;
+
 import java.util.Scanner;
 import java.util.HashSet;
 
