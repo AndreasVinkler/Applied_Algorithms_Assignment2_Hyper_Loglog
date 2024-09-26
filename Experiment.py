@@ -1,5 +1,5 @@
 import csv
-from typing import Dict, List
+from typing import Dict, List, Tuple
 import numpy as np # type: ignore
 
 
@@ -24,12 +24,30 @@ INPUT_DATA: Dict[int,List[List[int]]] = {
     for n in NS
 }
 
-def distinctElements(n: int, elements: List[int])-> float:
-    mySet = set()
-    for x in range(0,n):
-        mySet.add(elements[x])
-    return len(mySet)
+def benchmark(algorithm: str, method: str)-> \
+    List[Tuple[int,float]]:
+    results: List[Tuple[int,float]]
+    
+    for n in NS:
+        result_n: List[Tuple[int,float]] = list()
+        for i in range(M):
+            input: list[int] = INPUT_DATA[i][n]
+            result_n.append((n,algorithm(n,input)))
+            results += result_n
+   
+    
 
+# def distinctElements(n: int, elements: List[int])-> float:
+#     mySet = set()
+#     for x in range(0,n):
+#         mySet.add(elements[x])
+#     return len(mySet)
 
-        
-        
+if __name__ == "main":
+    with open('SetMethodResults.csv','w') as f:
+        writer = csv.DictWriter(f,fieldnames=["setMethod", "n","time"])
+        writer.writeheader()
+    results: List[Tuple[int,float]]=\
+        benchmark(distinctElements, "python3")
+    
+    
