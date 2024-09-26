@@ -26,5 +26,11 @@ dependencies {
 
 application {
     // Define the main class for the application.
-    mainClass = 'hyperloglogmethod.App'
+    mainClass = 'hyperloglogmethod.Hash'
+}
+
+jar {
+    manifest {
+        attributes 'Main-Class': 'hyperloglogmethod.Hash'
+    }
 }
