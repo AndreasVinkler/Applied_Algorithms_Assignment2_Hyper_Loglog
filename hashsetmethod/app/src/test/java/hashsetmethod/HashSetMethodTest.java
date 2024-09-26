@@ -7,8 +7,8 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class HashSetMethodTest {
-    @Test public void appHasAGreeting() {
-        HashSetMethod classUnderTest = new HashSetMethod();
-        assertNotNull("app should have a greeting", classUnderTest.getGreeting());
+    @Test
+    public void initialTest(){
+        assertEquals(4, HashSetMethod.countDistinct(new int[]{1,2,3,4}));
     }
 }
