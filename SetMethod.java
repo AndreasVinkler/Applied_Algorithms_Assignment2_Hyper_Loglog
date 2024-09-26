@@ -3,7 +3,9 @@ import java.util.HashSet;
 
 public class SetMethod{
     public static void main(String[] args) {
-        
+        int[] input = readData();
+        int output = countDistinct(input);
+        System.out.println(output);
     }
 
     public static int countDistinct(int[] n){

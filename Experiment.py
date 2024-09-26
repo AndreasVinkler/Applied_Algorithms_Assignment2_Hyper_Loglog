@@ -1,7 +1,15 @@
 import csv
 from typing import Dict, List, Tuple
 import numpy as np # type: ignore
+import subprocess
 
+
+def run_java(jar: str, arg: str, input: str)->str:
+    p = subprocess.Popen(['java','-jar',jar,arg], 
+        stdin=subprocess.PIPE, 
+        stdout=subprocess.PIPE)
+    (output,_) = p.communicate(input.encode('utf-8'))
+    return output.decode('utf-8')
 
 
 # how many different values of n
