@@ -7,8 +7,4 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 public class SetMethodTest {
-    @Test public void appHasAGreeting() {
-        SetMethod classUnderTest = new SetMethod();
-        assertNotNull("app should have a greeting", classUnderTest.getGreeting());
-    }
 }
