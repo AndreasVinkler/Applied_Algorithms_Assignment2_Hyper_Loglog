@@ -7,7 +7,7 @@ import java.util.Scanner;
 public class Rho {
     
     public static int functionP(int input){
-        int counter = 0;
+        int counter = 1;
 
         for (int i = 31; i >= 0; i--) {
             
@@ -22,9 +22,10 @@ public class Rho {
         
     }
 
-    public static void main(String[] args) {
-        // File myFile = new File("hyperloglogmethod/app/src/main/java/hyperloglogmethod/FunctionInputTest.txt");
-        Scanner myScanner = new Scanner(System.in);
+    public static void main(String[] args) throws FileNotFoundException {
+        File myFile = new File("hyperloglogmethod/app/src/main/java/hyperloglogmethod/FunctionInputTest.txt");
+        // Scanner myScanner = new Scanner(System.in);
+        Scanner myScanner = new Scanner(myFile);
 
         while (myScanner.hasNextLine()) {
             String hexString = myScanner.nextLine();
