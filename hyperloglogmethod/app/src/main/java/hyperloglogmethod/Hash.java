@@ -92,7 +92,7 @@ public class Hash{
                     int number = functionP(hashMethod(j));
                     map.merge(number, 1, Integer::sum); // Increment the count atomically
                 }
-                System.out.println("Thread completed for range: " + start + " to " + end);
+                // System.out.println("Thread completed for range: " + start + " to " + end);
             });
         }
 
@@ -125,8 +125,6 @@ public class Hash{
         // // otherwise add add with 1
 
 
-        Hash hashFunction = new Hash();
-
         // //System.out.println("Input number of inputs");
         // int j = mySystemScanner.nextInt();
 
@@ -139,10 +137,12 @@ public class Hash{
         //     int functionPofhashedx = functionP(hashedNumber);
         //     System.out.println(functionPofhashedx);
         // }
+        if("HyperLogLogTest".equals(args[0])){
+        Hash hashFunction = new Hash();
             computeHashing();
         for (Integer number : map.keySet()) {
-            System.out.println(map.get(number));
-            
+            System.out.println(number + " " + map.get(number));
+            }
         }
 
         // mySystemScanner.close();
