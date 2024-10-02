@@ -34,3 +34,7 @@ jar {
         attributes 'Main-Class': 'hashsetmethod.HashSetMethod'
     }
 }
+
+tasks.names('run'){
+    standardInput = System.in
+}
