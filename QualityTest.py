@@ -13,7 +13,8 @@ def run_java(jar: str, arg: str, input: str)->str:
 def benchMark()-> list[int]:
     ResultList = []
     for n in listOfNumbers:
-        n = hex(n)
+        n = format(n, '08x')
+        n = '0x'+n
         print(n)
         result: str = run_java("hyperloglogmethod/app/build/libs/app.jar","HyperLogLog",n)
         print(result)
