@@ -29,6 +29,10 @@ application {
     mainClass = 'hyperloglogmethod.Hash'
 }
 
+tasks.named('run') {
+    standardInput = System.in
+}
+
 jar {
     manifest {
         attributes 'Main-Class': 'hyperloglogmethod.Hash'

@@ -61,15 +61,19 @@ public class Hash{
     
     public static void main(String[] args) throws FileNotFoundException {
         
+        // System.out.println("application started");
         Scanner mySystemScanner = new Scanner(System.in);
         Hash hashFunction = new Hash();
 
-        while (mySystemScanner.hasNextLine()){
+        System.out.println("Input number of inputs");
+        int j = mySystemScanner.nextInt();
+
+        mySystemScanner.nextLine();
+        for (int i = 0; i<j; i++) {
             String hexString = mySystemScanner.nextLine().strip();
             String lastEightHexDigits = hexString.substring(hexString.length() - 8);
             int initNumber = Integer.parseUnsignedInt(lastEightHexDigits,16);
             hashFunction.hashMethod(initNumber);
-            
         }
 
         mySystemScanner.close();

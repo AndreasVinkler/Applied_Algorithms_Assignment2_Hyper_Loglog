@@ -9,3 +9,7 @@ hashsetmethod/app/bin/test/hashsetmethod/HashSetMethodTest.class
 hyperloglogmethod/app/bin/main/hyperloglogmethod/Hash.class
 hyperloglogmethod/app/bin/test/hyperloglogmethod/HashTest.class
 hyperloglogmethod/app/bin/main/hyperloglogmethod/Rho.class
+hyperloglogmethod/app/bin/main/hyperloglogmethod/Hash.class
+hyperloglogmethod/app/bin/main/hyperloglogmethod/Rho.class
+hyperloglogmethod/app/bin/test/hyperloglogmethod/HashTest.class
+hyperloglogmethod/app/src/main/java/hyperloglogmethod/Hash.class
