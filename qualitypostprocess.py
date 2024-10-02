@@ -27,36 +27,65 @@ def read_results(filename: str) -> Dict[str, np.ndarray]:
         results["data"] = np.array(list(zip(numbers, leading_zeros)))
     
     return results
+
+
+
+def read_pfunction_results(filename: str) -> Dict[str, np.ndarray]:
+    results: Dict[str, np.ndarray] = {}
+    
+    with open(filename, 'r') as csvfile:
+        reader = csv.DictReader(csvfile)
+        numbers = []
+        pfunction_values = []
+        
+        for row in reader:
+            number: int = int(row["number"])
+            p_value: float = float(row["chance"])  # Assuming the column is named "P function"
+            numbers.append(number)
+            pfunction_values.append(p_value)
+
+        # Store the data as numpy arrays
+        results["data"] = np.array(list(zip(numbers, pfunction_values)))
+    
+    return results
         
     
     
     
-def plot_results(data: Dict[str, np.ndarray], filename: str):
+def plot_results(data: Dict[str, np.ndarray], pfunction_data: Dict[str, np.ndarray], filename: str):
     (fig, ax) = plt.subplots()
 
     # Extract the values from the numpy array
     ns = data["data"][:, 0]  # numbers
     values = data["data"][:, 1]  # leading zeros
-    
-    # Optional: Define some mock standard deviations for the error bars
-    stds = np.sqrt(values)  # Example error (just for visual purposes)
-    
-    ax.bar(ns, values, color='skyblue')
+
+    # Plot a bar chart (column chart)
+    ax.bar(ns, values, color='skyblue', label='Leading Zeros')
+
+    # Extract the P function values from the second dataset
+    p_ns = pfunction_data["data"][:, 0]  # numbers from the second file
+    p_values = pfunction_data["data"][:, 1]  # P function values
+
+    # Plot the P function as a line
+    ax.plot(p_ns, p_values, color='red', marker='o', linestyle='-', label="P Function")
 
     ax.set_xlabel('Number')
-    ax.set_ylabel('Leading Zeros')
-    ax.set_title('Leading Zeros Distribution')
-    
+    ax.set_ylabel('Values (Leading Zeros / P Function)')
+    ax.set_title('Leading Zeros Distribution and P Function Line')
+
     ax.set_xscale('linear')  # You can use 'log' if you want a logarithmic scale
-    ax.set_yscale('log')  # Adjust the scale as necessary
+    ax.set_yscale('log')  # Keep the y-axis on a log scale for better visualization
 
-    ax.set_title('Leading Zeros Distribution')
+    # Add a legend
+    ax.legend()
 
+    # Save the figure as an image file
     fig.savefig(filename)
     # plt.show()
     
 
 
 if __name__ == '__main__':
-    raw_results = read_results("QualityTest.csv")
-    plot_results(raw_results, "QualityTestHistogram.png")
+    raw_resultsHashedValues = read_results("QualityTest.csv")
+    raw_resultsExpectedValues = read_pfunction_results("PFunctionResults.csv")
+    plot_results(raw_resultsHashedValues,raw_resultsExpectedValues, "QualityTestHistogram.png")
