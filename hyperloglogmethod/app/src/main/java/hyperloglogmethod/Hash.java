@@ -61,7 +61,7 @@ public class Hash{
     }
 
     public static int functionP(int input){
-        int counter = 0;
+        int counter = 1;
 
         for (int i = 31; i >= 0; i--) {
             
