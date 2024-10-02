@@ -52,7 +52,7 @@ def benchmark(algorithm: str, method: str)-> \
 #         mySet.add(elements[x])
 #     return len(mySet)
 
-if __name__ == "main":
+if __name__ == '__main__':
     with open('SetMethodResults.csv','w') as f:
         writer = csv.DictWriter(f,fieldnames=["setMethod", "n","time"])
         writer.writeheader()
