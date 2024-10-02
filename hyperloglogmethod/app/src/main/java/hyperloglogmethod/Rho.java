@@ -18,7 +18,7 @@ public class Rho {
         //     }
         // }
         // return counter; 
-        return Integer.bitCount(input);
+        return Integer.numberOfLeadingZeros(input);
     }
 
     // public static void main(String[] args) throws FileNotFoundException {
