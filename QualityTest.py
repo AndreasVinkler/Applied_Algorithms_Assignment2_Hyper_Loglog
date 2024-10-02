@@ -10,47 +10,34 @@ def run_java(jar: str, arg: str, input: str)->str:
     (output,_) = p.communicate(input.encode('utf-8'))
     return output.decode('utf-8')
 
-# def benchMark()-> list[int]:
-#     ResultList = []
-#     j = 0
-#     for n in listOfNumbers:
-#         n = format(n, '08x')
-#         n = '0x'+n
-#         inputString = f"1\n{n}"
-#         result: str = run_java("hyperloglogmethod/app/build/libs/app.jar", "HyperLogLog" ,inputString)
-#         result = result.strip()
-#         print(j)
-#         j += 1
-#         result = int(result)
-#         ResultList.append(result)
-#     return ResultList    
+def benchMark()-> list[int]:
+    ResultList = []
+    j = 0
+    for n in listOfNumbers:
+        n = format(n, '08x')
+        n = '0x'+n
+        inputString = f"1\n{n}"
+        result: str = run_java("hyperloglogmethod/app/build/libs/app.jar", "HyperLogLog" ,inputString)
+        result = result.strip()
+        print(j)
+        j += 1
+        result = int(result)
+        ResultList.append(result)
+    return ResultList    
 
-# listOfNumbers = []
-# for number in range(1,10**6):
-#     listOfNumbers.append(number)
-
-def benchMark():
-    restultDict = {}
-    for line in run_java("hyperloglogmethod/app/build/libs/app.jar", "HyperLogLogTest", ""):
-        number, result = map(int, line.split())
-        restultDict[number] = result
-    return restultDict
-        
+listOfNumbers = []
+for number in range(1,10**6):
+    listOfNumbers.append(number)
 
 if __name__ == '__main__':
     with open("QualityTest.csv","w") as f:
-        writer = csv.DictWriter(f,fieldnames=["number", "Leading zeros"])
+        writer = csv.DictWriter(f,fieldnames=["Leading zeros"])
         writer.writeheader()
         QualityResults = benchMark()
-        for number, result in QualityResults.items():
+        for result in QualityResults:
             writer.writerow(
                 {
-                    "number": number,
                     "Leading zeros": result
                 }
             )
-    
-    
-
-
         

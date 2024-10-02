@@ -9,29 +9,25 @@ import matplotlib.pyplot as plt # type: ignore
 
 # Read results
 
-def read_results(filename: str):
-    results: Dict[int, int] = dict()
-    with open(filename, 'r'):
-        reader = csv.DictReader()
+def read_results(filename: str)-> \
+    Dict[str,Dict[int,List[float]]]:
+    results: Dict[str,Dict[int,List[float]]] = dict()
+    with open(filename,'r') as f:
+        reader = csv.DictReader(f)
         for row in reader:
-            number: int = reader["number"]
-            result: int = reader["Leading zeros"]
-            results[number] = result
+            algorithm: str = row['algorithm']
+            n: int = int(row['n'])
+            t: float = float(row['time'])
+            if algorithm not in results:
+                results[algorithm] = dict()
+            if n not in results[algorithm]:
+                results[algorithm][n] = list()
+            results[algorithm][n].append(t)
     return results
-        
-    
-    
-    
-def plotResults(data:dict[int,int],name: str, filename: str):
-    keys = list(data.keys())
-    values = list(data.values())
-    plt.figure()
-    
-    
+
 
 
 if __name__ == '__main__':
-    raw_results: Dict[int, int] = \
-        read_results("QualityTest.csv")
-    plotResults(raw_results, "QualityTestHistogram", "QualityTest.csv")
+    raw_results: Dict[str,Dict[int,List[float]]] = \
+        read_results('resultsThreeSum_60s.csv')
     
