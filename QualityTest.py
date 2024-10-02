@@ -15,7 +15,7 @@ def benchMark()-> list[int]:
     for n in listOfNumbers:
         n = hex(n)
         print(n)
-        result: str = run_java("hashsetmethod/app/build/libs/app.jar",n ,n)
+        result: str = run_java("hyperloglogmethod/app/build/libs/app.jar","HyperLogLog",n)
         print(result)
         result = int(result, 16)
         ResultList.append(result)
