@@ -16,10 +16,8 @@ public class Rho {
             } else {
                 counter++;
             }
-
         }
-        return counter;
-        
+        return counter; 
     }
 
     public static void main(String[] args) throws FileNotFoundException {

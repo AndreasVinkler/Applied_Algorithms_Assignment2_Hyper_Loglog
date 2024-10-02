@@ -64,6 +64,17 @@ if __name__ == "main":
             "n": n,
             "time" : t
         })
+        
+# For i=0; i<10^6 i++
+# do Hash(i+1);
+# make plot with that, with 
+# 32 different outcomes. 
+# How many outcomes did we have with 32 zero's
+# How many outcomes did we have with 31 zero's
+# How many outcomes did we have with 30 zero's
+# etc etc etc
+
+
             
     
     
