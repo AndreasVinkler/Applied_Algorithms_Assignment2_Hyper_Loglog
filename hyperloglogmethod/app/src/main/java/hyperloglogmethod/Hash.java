@@ -60,6 +60,7 @@ public class Hash{
     }
     
     public static void main(String[] args) throws FileNotFoundException {
+        if("HyperLogLog".equals(args[0])){
         
         // System.out.println("application started");
         Scanner mySystemScanner = new Scanner(System.in);
@@ -77,6 +78,7 @@ public class Hash{
         }
 
         mySystemScanner.close();
+    }
 
     }
 
