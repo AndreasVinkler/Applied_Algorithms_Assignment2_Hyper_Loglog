@@ -32,7 +32,9 @@ def run_java(jar: str, arg: str, input: str)->str:
 def benchMark():
     restultDict = {}
     outputString = run_java("hyperloglogmethod/app/build/libs/app.jar", "HyperLogLogTest", "").split("\n")
-    for number,result in outputString.split():
+    outputString = outputString[:-1]
+    for line in outputString:
+        number, result = line.split()
         restultDict[number] = result
     return restultDict
         
