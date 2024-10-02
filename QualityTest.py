@@ -37,18 +37,35 @@ def benchMark():
         number, result = line.split()
         restultDict[number] = result
     return restultDict
+
+def createPlotData():
+    pResults = {}
+    for n in range(1,32):
+        pResults[n] = (2**(-n))*10**6
+    return pResults
         
 
 if __name__ == '__main__':
-    with open("QualityTest.csv","w") as f:
-        writer = csv.DictWriter(f,fieldnames=["number", "Leading zeros"])
+    # with open("QualityTest.csv","w") as f:
+    #     writer = csv.DictWriter(f,fieldnames=["number", "Leading zeros"])
+    #     writer.writeheader()
+    #     QualityResults = benchMark()
+    #     for number, result in QualityResults.items():
+    #         writer.writerow(
+    #             {
+    #                 "number": number,
+    #                 "Leading zeros": result
+    #             }
+    #         )
+    with open("PFunctionResults.csv", "w") as f:
+        writer = csv.DictWriter(f, fieldnames = ["number", "chance"])
         writer.writeheader()
-        QualityResults = benchMark()
-        for number, result in QualityResults.items():
+        pFunctionResults = createPlotData()
+        for number, chance in pFunctionResults.items():
             writer.writerow(
                 {
                     "number": number,
-                    "Leading zeros": result
+                    "chance": chance
                 }
             )
     
