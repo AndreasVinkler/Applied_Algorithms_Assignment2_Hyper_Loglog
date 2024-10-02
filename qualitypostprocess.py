@@ -1,13 +1,13 @@
-#!/usr/bin/env python3
+# #!/usr/bin/env python3
 
-import csv
-from typing import Dict, List
-import numpy as np # type: ignore
-import matplotlib.pyplot as plt # type: ignore
+# import csv
+# from typing import Dict, List
+# import numpy as np # type: ignore
+# import matplotlib.pyplot as plt # type: ignore
 
 
 
-# Read results
+# # Read results
 
 def read_results(filename: str):
     results: Dict[int, int] = dict()
