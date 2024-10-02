@@ -37,7 +37,7 @@ public class Hash{
 
     }
 
-    public void hashMethod(int k){
+    public int hashMethod(int k){
         int finalNumber = 0;
         // int number = k;
 
@@ -52,11 +52,24 @@ public class Hash{
 
             // System.out.println(finalNumber);
 
-            
-
         }
-        System.out.println(String.format("%08x", finalNumber));
+        return finalNumber;
+        // return String.format("%08x", finalNumber);
 
+    }
+
+    public static int functionP(int input){
+        int counter = 1;
+
+        for (int i = 31; i >= 0; i--) {
+            
+            if ((input&(1<<i)) != 0) {
+                break;
+            } else {
+                counter++;
+            }
+        }
+        return counter; 
     }
     
     public static void main(String[] args) throws FileNotFoundException {
@@ -74,7 +87,9 @@ public class Hash{
             String hexString = mySystemScanner.nextLine().strip();
             String lastEightHexDigits = hexString.substring(hexString.length() - 8);
             int initNumber = Integer.parseUnsignedInt(lastEightHexDigits,16);
-            hashFunction.hashMethod(initNumber);
+            int hashedNumber = hashFunction.hashMethod(initNumber);
+            int functionPofhashedx = functionP(hashedNumber);
+            System.out.println(functionPofhashedx);
         }
 
         mySystemScanner.close();
