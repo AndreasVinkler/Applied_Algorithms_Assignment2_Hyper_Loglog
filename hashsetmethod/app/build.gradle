@@ -35,6 +35,6 @@ jar {
     }
 }
 
-tasks.names('run'){
+tasks.named('run'){
     standardInput = System.in
 }
