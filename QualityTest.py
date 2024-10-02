@@ -4,7 +4,7 @@ import subprocess
 
 
 def run_java(jar: str, arg: str, input: str)->str:
-    p = subprocess.Popen(['java','-jar',arg], 
+    p = subprocess.Popen(['java','-jar',jar, arg], 
         stdin=subprocess.PIPE, 
         stdout=subprocess.PIPE)
     (output,_) = p.communicate(input.encode('utf-8'))
@@ -12,18 +12,21 @@ def run_java(jar: str, arg: str, input: str)->str:
 
 def benchMark()-> list[int]:
     ResultList = []
+    j = 0
     for n in listOfNumbers:
         n = format(n, '08x')
         n = '0x'+n
-        print(n)
-        result: str = run_java("hyperloglogmethod/app/build/libs/app.jar","HyperLogLog",n)
-        print(result)
-        result = int(result, 16)
+        inputString = f"1\n{n}"
+        result: str = run_java("hyperloglogmethod/app/build/libs/app.jar", "HyperLogLog" ,inputString)
+        result = result.strip()
+        print(j)
+        j += 1
+        result = int(result)
         ResultList.append(result)
     return ResultList    
 
 listOfNumbers = []
-for number in range(0,10**6):
+for number in range(1,10**6):
     listOfNumbers.append(number)
 
 if __name__ == '__main__':

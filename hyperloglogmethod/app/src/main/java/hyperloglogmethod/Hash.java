@@ -79,7 +79,7 @@ public class Hash{
         Scanner mySystemScanner = new Scanner(System.in);
         Hash hashFunction = new Hash();
 
-        System.out.println("Input number of inputs");
+        //System.out.println("Input number of inputs");
         int j = mySystemScanner.nextInt();
 
         mySystemScanner.nextLine();
