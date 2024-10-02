@@ -7,10 +7,12 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class Hash{
 
-    private int[] bits;
+    private static int[] bits;
+    private static ConcurrentHashMap<Integer,Integer> map;
 
     public Hash() throws FileNotFoundException{
 
@@ -37,7 +39,7 @@ public class Hash{
 
     }
 
-    public int hashMethod(int k){
+    public static int hashMethod(int k){
         int finalNumber = 0;
         // int number = k;
 
@@ -71,29 +73,79 @@ public class Hash{
         }
         return counter; 
     }
+
+
+    public static void computeHashing(){
+        Thread[] threads = new Thread[4];
+        int arraySize = 1000000; // total size of the array
+        int chunkSize = arraySize / 4; // size of each chunk for the threads
+        map = new ConcurrentHashMap<>();
+
+        for (int i = 0; i < threads.length; i++) {
+            final int start = i * chunkSize + 1; // start index for this thread
+            final int end = (i + 1) * chunkSize; // end index for this thread
+
     
-    public static void main(String[] args) throws FileNotFoundException {
-        if("HyperLogLog".equals(args[0])){
-        
-        // System.out.println("application started");
-        Scanner mySystemScanner = new Scanner(System.in);
-        Hash hashFunction = new Hash();
-
-        //System.out.println("Input number of inputs");
-        int j = mySystemScanner.nextInt();
-
-        mySystemScanner.nextLine();
-        for (int i = 0; i<j; i++) {
-            String hexString = mySystemScanner.nextLine().strip();
-            String lastEightHexDigits = hexString.substring(hexString.length() - 8);
-            int initNumber = Integer.parseUnsignedInt(lastEightHexDigits,16);
-            int hashedNumber = hashFunction.hashMethod(initNumber);
-            int functionPofhashedx = functionP(hashedNumber);
-            System.out.println(functionPofhashedx);
+            threads[i] = new Thread(() -> {
+                for (int j = start; j < end; j++) {
+                    int number = functionP(hashMethod(j));
+                    map.merge(number, 1, Integer::sum); // Increment the count atomically
+                }
+                System.out.println("Thread completed for range: " + start + " to " + end);
+            });
         }
 
-        mySystemScanner.close();
+        for (Thread thread : threads) {
+            thread.start();
+        }
+        for (Thread thread2 : threads) {
+            try {
+                thread2.join();
+            } catch (Exception e) {
+                // TODO: handle exception
+            }
+            
+        }
+
+
     }
+    
+    public static void main(String[] args) throws FileNotFoundException {
+        // if("HyperLogLog".equals(args[0])){
+        
+        // System.out.println("application started");
+        // Scanner mySystemScanner = new Scanner(System.in);
+
+        // // make list 1 to a million
+        // // then run hash and function to all of them
+        // // make a map and update for each to the map. 
+        // // for each element output of the function:
+        // // check if it exists in the keyset, if it does, increment the assosciated value with 1
+        // // otherwise add add with 1
+
+
+        Hash hashFunction = new Hash();
+
+        // //System.out.println("Input number of inputs");
+        // int j = mySystemScanner.nextInt();
+
+        // mySystemScanner.nextLine();
+        // for (int i = 0; i<j; i++) {
+        //     String hexString = mySystemScanner.nextLine().strip();
+        //     String lastEightHexDigits = hexString.substring(hexString.length() - 8);
+        //     int initNumber = Integer.parseUnsignedInt(lastEightHexDigits,16);
+        //     int hashedNumber = hashFunction.hashMethod(initNumber);
+        //     int functionPofhashedx = functionP(hashedNumber);
+        //     System.out.println(functionPofhashedx);
+        // }
+            computeHashing();
+        for (Integer number : map.keySet()) {
+            System.out.println(map.get(number));
+            
+        }
+
+        // mySystemScanner.close();
+    // }
 
     }
 
