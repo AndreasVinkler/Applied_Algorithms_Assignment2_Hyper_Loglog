@@ -11,59 +11,44 @@ def run_java(jar: str, arg: str, input: str)->str:
     (output,_) = p.communicate(input.encode('utf-8'))
     return output.decode('utf-8')
 
-
-# how many different values of n
-I_MAX: int = 30
-# the different values of n
-NS: List[int] = [int(30 * 1.41**i) \
-    for i in range(I_MAX)]
-# how many repetitions for the same n
-M: int = 5
-# seed for the pseudorandom number generator
-SEED: int = 314159
-# the PRNG object
-rng = np.random.default_rng(SEED)
-# The generated input:
-# The dictionary maps n to a list of lists
-# each list contains M lists of n ints
-INPUT_DATA: Dict[int,List[List[int]]] = {
-    n : [rng.integers(1, 2**28, n) \
-         for _ in range(M)] \
-    for n in NS
-}
-
-def benchmark(algorithm: str, method: str)-> \
-    List[Tuple[int,float]]:
-    results: List[Tuple[int,float]]
+def createRandomInput(randomSeed: int, length: int)\
+    -> list[int]:
+    rng = np.random.default_rng(randomSeed)
+    listOfRandomIntegers = []
+    length = int(length)
+    listOfRandomIntegers.append(rng.integers(1, 2**28, length))
+    return listOfRandomIntegers
     
-    for n in NS:
-        result_n: List[Tuple[int,float]] = list()
-        for i in range(M):
-            input: list[int] = INPUT_DATA[i][n]
-            result_n.append((n,algorithm(n,input)))
-            results += result_n
+def benchmark(input: dict[int, list[int]], algorithm, jar)->dict[int, float]:
+    results = {}
+    for n,list in input.keys():
+        input_string: str = f'{len(list)}\n' + \
+            ' '.join(map(str,list))
+        result: float = run_java(jar, algorithm, input_string)
+        results[n] = result
     return results
-   
-    
 
-# def distinctElements(n: int, elements: List[int])-> float:
-#     mySet = set()
-#     for x in range(0,n):
-#         mySet.add(elements[x])
-#     return len(mySet)
+INSTANCES: List[Tuple[str,str]] = [
+    ('HyperLogLog', 'hyperloglogmethod/app/build/libs/app.jar'),
+    ('HashSet', 'hashsetmethod/app/build/libs/app.jar')
+]
+
 
 if __name__ == '__main__':
     with open('SetMethodResults.csv','w') as f:
         writer = csv.DictWriter(f,fieldnames=["setMethod", "n","time"])
         writer.writeheader()
-    results: List[Tuple[int,float]]=\
-        benchmark("SetMethod", "jar")
-    for n,t in results:
-        writer.writerow({
-            "algorithm": "SetMethod",
-            "n": n,
-            "time" : t
-        })
+    dictOfInputs = {}
+    number = 128 #this is the smallest input
+    randomSeed = 1500
+    while number < 10**6:
+        dictOfInputs[number] = createRandomInput(randomSeed, number)
+        number = number*1.5
+    for algorithm, jar in INSTANCES:
+        resultDict = benchmark(dictOfInputs, algorithm, jar)
+            
+
+        
         
 # For i=0; i<10^6 i++
 # do Hash(i+1);

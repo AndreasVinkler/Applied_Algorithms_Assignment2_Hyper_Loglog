@@ -46,17 +46,17 @@ def createPlotData():
         
 
 if __name__ == '__main__':
-    # with open("QualityTest.csv","w") as f:
-    #     writer = csv.DictWriter(f,fieldnames=["number", "Leading zeros"])
-    #     writer.writeheader()
-    #     QualityResults = benchMark()
-    #     for number, result in QualityResults.items():
-    #         writer.writerow(
-    #             {
-    #                 "number": number,
-    #                 "Leading zeros": result
-    #             }
-    #         )
+    with open("QualityTest.csv","w") as f:
+        writer = csv.DictWriter(f,fieldnames=["number", "Leading zeros"])
+        writer.writeheader()
+        QualityResults = benchMark()
+        for number, result in QualityResults.items():
+            writer.writerow(
+                {
+                    "number": number,
+                    "Leading zeros": result
+                }
+            )
     with open("PFunctionResults.csv", "w") as f:
         writer = csv.DictWriter(f, fieldnames = ["number", "chance"])
         writer.writeheader()
