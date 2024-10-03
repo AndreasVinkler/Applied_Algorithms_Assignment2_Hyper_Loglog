@@ -110,6 +110,14 @@ public class Hash{
 
 
     }
+
+    public static int functionF(int x){
+        return ((x*0xbc164501) & 0x7fffffff) >> 21;
+    }
+
+    public void registers(){
+        
+    }
     
     public static void main(String[] args) throws FileNotFoundException {
         // if("HyperLogLog".equals(args[0])){
