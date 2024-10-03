@@ -36,7 +36,7 @@ INSTANCES: List[Tuple[str,str]] = [
 
 if __name__ == '__main__':
     with open('SetMethodResults.csv','w') as f:
-        writer = csv.DictWriter(f,fieldnames=["setMethod", "n","time"])
+        writer = csv.DictWriter(f,fieldnames=["method", "n","Number Of Distinct Elements"])
         writer.writeheader()
     dictOfInputs = {}
     number = 128 #this is the smallest input
@@ -46,7 +46,13 @@ if __name__ == '__main__':
         number = number*1.5
     for algorithm, jar in INSTANCES:
         resultDict = benchmark(dictOfInputs, algorithm, jar)
-            
+        for (n,elements) in resultDict:
+                writer.writerow({ 
+                    'algorithm' : algorithm,
+                    'n' : n,
+                    'Number Of Distinct Elements' : elements
+                })
+        
 
         
         
