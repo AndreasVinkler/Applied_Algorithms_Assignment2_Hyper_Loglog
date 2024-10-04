@@ -62,8 +62,8 @@ public class Hash{
 
     public void computeHashing(){
         Thread[] threads = new Thread[4];
-        int arraySize = 1000000; // total size of the array
-        int chunkSize = arraySize / 4; // size of each chunk for the threads
+        int arraySize = 1000000; // total siz
+        int chunkSize = arraySize / 4; // size of each chunk
         map = new ConcurrentHashMap<>();
 
         for (int i = 0; i < threads.length; i++) {
@@ -74,7 +74,7 @@ public class Hash{
             threads[i] = new Thread(() -> {
                 for (int j = start; j < end; j++) {
                     int number = Rho.functionP(hashMethod(j));
-                    map.merge(number, 1, Integer::sum); // Increment the count atomically
+                    map.merge(number, 1, Integer::sum); // Increment atomically
                 }
                 // System.out.println("Thread completed for range: " + start + " to " + end);
             });
@@ -88,16 +88,18 @@ public class Hash{
                 thread2.join();
             } catch (Exception e) {
                 // TODO: handle exception
+                System.out.println("unusccessfull join");
             }   
         }
     }
 
     public ConcurrentHashMap<Integer,Integer> getMap(){
+        // Not atomic, so dont call until all threads have joined
         return map;
     }
 
     
-    public static void main(String[] args) throws FileNotFoundException {
+    // public static void main(String[] args) throws FileNotFoundException {
         // if("HyperLogLog".equals(args[0])){
         
         // System.out.println("application started");
@@ -134,7 +136,7 @@ public class Hash{
         // mySystemScanner.close();
     // }
 
-    }
+    // }
 
 
 }

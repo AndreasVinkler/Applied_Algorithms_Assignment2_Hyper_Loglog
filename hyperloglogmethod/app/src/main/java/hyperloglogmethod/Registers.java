@@ -8,8 +8,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public class Registers {
     private int[] m;
 
-    public Registers(){
-        this.m = new int[1024];
+    public Registers(int m){
+        this.m = new int[m];
     }
 
 
@@ -17,7 +17,7 @@ public class Registers {
         return ((x*0xbc164501) & 0x7fffffff) >> 21;
     }
 
-    public void registers(int n){
+    public void updateRegister(int n){
         int index = functionF(n);
         int hashedValue = Hash.hashMethod(n);
         int pFunctionValue = Rho.functionP(hashedValue);

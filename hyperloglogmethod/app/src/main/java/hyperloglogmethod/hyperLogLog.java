@@ -1,10 +1,67 @@
 package hyperloglogmethod;
+
 import java.util.concurrent.ConcurrentHashMap;
 import java.io.FileNotFoundException;
-import java.io.File;
 import java.util.Scanner;
 
-public class hyperLogLog {
+public class HyperLogLog {
+
+    private Registers registers;
+    private int[] stream;
+    private final int m = 1024;
+    private final double alphaM = 0.7213 / (1 + 1.079 / m);
+
+    public HyperLogLog(int[] stream){
+
+        registers = new Registers(m);
+        this.stream = stream;
+
+    }
+
+    public void processStream(){
+        for (int i : stream) {
+            int n = stream[i];
+            registers.updateRegister(n);  
+        }
+
+    }
+
+    public double estimateCardinality(){
+        double harmonicSum = 0.0;
+
+        int[] M = registers.getM();
+
+
+        for (int j = 0; j < M.length; j++) {
+
+            harmonicSum += Math.pow(2, -M[j]);
+            
+        }
+        
+        double rawEstimate = alphaM*m*m*(Math.pow(harmonicSum, (-1.0)));
+
+        // count empty registers
+        int V = 0;
+        for (int i : M) {
+            if(i==0){
+                V++;
+            }
+        }
+
+
+        if (((5/2)*m) >= rawEstimate && V > 0 ) {
+            return m*Math.log((m/V));
+        }
+
+        if(rawEstimate > (1/30)*Math.pow(2.0, 32.0)){
+            rawEstimate = Math.pow((-2.0), 32.0) * Math.log(1- (rawEstimate/(Math.pow(2.0, 32.0))));
+        }
+        
+        
+        return rawEstimate;
+        
+
+    }
     
     public static void main(String[] args) throws FileNotFoundException {
         
@@ -19,31 +76,44 @@ public class hyperLogLog {
                 System.out.println(number + " " + map.get(number));
                 }
             
-        }   
+        }
             
-           
-        
+
+        if("hyperLogLogMillion".equals(args[0])){
+
+            // Make test for both the inputStream & 1.000.000 - 2000.000
 
 
-        if("hyperLogLog".equals(args[0])){
+            // ***********
+            // make the stream in the array below instead of the new int[]
+            int[] inputStream = new int[1000000];
+            // ***********
 
-        // registers creation
-            // File myFile = new File("hyperloglogmethod/app/src/main/java/hyperloglogmethod/inputRegisters.txt");
-            Scanner mySystemScanner = new Scanner(System.in);
+            // Initialize registers
+            HyperLogLog hyperLogLog = new HyperLogLog(inputStream);
 
-            Registers r = new Registers();
-                while (mySystemScanner.hasNextLine()) {
-                    int n = Integer.parseInt(mySystemScanner.nextLine());
-                    r.registers(n);
-                }
+            // update and process the register
+            hyperLogLog.processStream();
+            
+            // estimate cardinality
+            double n = hyperLogLog.estimateCardinality();
+            System.out.println(n);
 
-            int[] m = r.getM();
-    
-            for (int i : m) {
-                System.out.println(i);  
+        }
+
+        if("HyperLogLog".equals(args[0])){
+            Scanner myScanner = new Scanner(System.in);
+
+            int amount = Integer.parseInt(myScanner.nextLine());
+            int[] numbers = new int[amount];
+
+            for (int i = 0; i < amount; i++) {
+                numbers[i] = myScanner.nextInt();
+                myScanner.nextLine();
             }
-    
-            mySystemScanner.close();
+
+            myScanner.close();
+
 
         }
         
