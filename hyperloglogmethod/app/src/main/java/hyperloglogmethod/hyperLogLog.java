@@ -2,8 +2,6 @@ package hyperloglogmethod;
 
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.checkerframework.checker.units.qual.s;
-
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
@@ -111,7 +109,7 @@ public class HyperLogLog {
 
             for (int i = 0; i < amount; i++) {
                 numbers[i] = myScanner.nextInt();
-                myScanner.nextLine();
+                // myScanner.nextLine();
             }
 
             Hash hashingInit = new Hash();

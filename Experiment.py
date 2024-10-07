@@ -17,7 +17,6 @@ def createRandomInput(randomSeed: int, length: int)\
     setOfRandomIntegers = set()
     while len(setOfRandomIntegers) < length:
         setOfRandomIntegers.add(rng.integers(1, 2**28))
-    print(len(setOfRandomIntegers))
     return setOfRandomIntegers
     
     
@@ -43,7 +42,7 @@ if __name__ == '__main__':
     randomSeed = 68473
     while number < 10**6:
         dictOfInputs[number] = createRandomInput(randomSeed, number)
-        number = number*1.5
+        number = number*1.25
         number = int(number)
         
         
