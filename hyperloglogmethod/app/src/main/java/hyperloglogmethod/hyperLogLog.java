@@ -1,6 +1,9 @@
 package hyperloglogmethod;
 
 import java.util.concurrent.ConcurrentHashMap;
+
+import org.checkerframework.checker.units.qual.s;
+
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
@@ -110,6 +113,17 @@ public class HyperLogLog {
                 numbers[i] = myScanner.nextInt();
                 myScanner.nextLine();
             }
+
+            Hash hashingInit = new Hash();
+            HyperLogLog hyperLogLog = new HyperLogLog(numbers);
+
+            // update an process the register
+            hyperLogLog.processStream();
+
+            // estimate cardinality
+            double output = hyperLogLog.estimateCardinality();
+
+            System.out.println(output);
 
             myScanner.close();
 
