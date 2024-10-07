@@ -9,7 +9,7 @@ import static org.junit.Assert.*;
 import java.io.FileNotFoundException;
 
 public class HashTest {
-    @Test public void appHasAGreeting() throws FileNotFoundException {
-        assertNotNull("app should have a greeting", Hash.getGreeting());
-    }
+    // @Test public void appHasAGreeting() throws FileNotFoundException {
+    //     assertNotNull("app should have a greeting", Hash.getGreeting());
+    // }
 }

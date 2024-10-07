@@ -7,18 +7,17 @@ import java.util.Scanner;
 public class Rho {
     
     public static int functionP(int input){
-        // int counter = 1;
+        int counter = 1;
 
-        // for (int i = 31; i >= 0; i--) {
+        for (int i = 31; i >= 0; i--) {
             
-        //     if ((input&(1<<i)) != 0) {
-        //         break;
-        //     } else {
-        //         counter++;
-        //     }
-        // }
-        // return counter; 
-        return Integer.numberOfLeadingZeros(input);
+            if ((input&(1<<i)) != 0) {
+                break;
+            } else {
+                counter++;
+            }
+        }
+        return counter;
     }
 
     // public static void main(String[] args) throws FileNotFoundException {
