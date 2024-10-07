@@ -9,7 +9,7 @@ public class HyperLogLog {
     private Registers registers;
     private int[] stream;
     private final int m = 1024;
-    private final double alphaM = 0.7213 / (1 + 1.079 / m);
+    private final double alphaM = 0.7213 / (1.0 + 1.079 / m);
 
     public HyperLogLog(int[] stream){
 
@@ -19,7 +19,7 @@ public class HyperLogLog {
     }
 
     public void processStream(){
-        for (int i : stream) {
+        for (int i = 0 ; i<stream.length ; i++) {
             int n = stream[i];
             registers.updateRegister(n);  
         }
@@ -49,18 +49,16 @@ public class HyperLogLog {
         }
 
 
-        if (((5/2)*m) >= rawEstimate && V > 0 ) {
-            return m*Math.log((m/V));
+        if (((5.0/2.0)*m) >= rawEstimate && V > 0 ) {
+            return m*Math.log((double) m/V);
         }
 
-        if(rawEstimate > (1/30)*Math.pow(2.0, 32.0)){
-            rawEstimate = Math.pow((-2.0), 32.0) * Math.log(1- (rawEstimate/(Math.pow(2.0, 32.0))));
+        else if(rawEstimate > (1.0/30.0)*Math.pow(2.0, 32.0)){
+            rawEstimate = -Math.pow(2.0, 32.0) * Math.log(1.0- (rawEstimate/(Math.pow(2.0, 32.0))));
         }
         
         
         return rawEstimate;
-        
-
     }
     
     public static void main(String[] args) throws FileNotFoundException {
@@ -85,8 +83,9 @@ public class HyperLogLog {
 
 
             // ***********
-            // make the stream in the array below instead of the new int[]
+            // make the stream in the array below instead of the new int[] and initialize Hash
             int[] inputStream = new int[1000000];
+            Hash hashing = new Hash();
             // ***********
 
             // Initialize registers

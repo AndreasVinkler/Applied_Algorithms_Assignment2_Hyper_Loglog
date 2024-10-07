@@ -1,54 +1,54 @@
-// package hyperloglogmethod;
-// import java.io.File;
-// import java.io.FileNotFoundException;
-// import java.util.ArrayList;
-// import java.util.Scanner;
-// import java.util.concurrent.ConcurrentHashMap;
+package hyperloglogmethod;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.concurrent.ConcurrentHashMap;
 
-// public class Registers {
-//     private int[] m;
+public class Registers {
+    private int[] m;
 
-//     public Registers(int m){
-//         this.m = new int[m];
-//     }
+    public Registers(int m){
+        this.m = new int[m];
+    }
 
 
-//     public int functionF(int x){
-//         return ((x*0xbc164501) & 0x7fffffff) >> 21;
-//     }
+    public int functionF(int x){
+        return ((x*0xbc164501) & 0x7fffffff) >> 21;
+    }
 
-//     public void updateRegister(int n){
-//         int index = functionF(n);
-//         int hashedValue = Hash.hashMethod(n);
-//         int pFunctionValue = Rho.functionP(hashedValue);
+    public void updateRegister(int n){
+        int index = functionF(n);
+        int hashedValue = Hash.hashMethod(n);
+        int pFunctionValue = Rho.functionP(hashedValue);
 
-//         if (m[index]<pFunctionValue) {
-//             m[index] = pFunctionValue;
-//         }
+        if (m[index]<pFunctionValue) {
+            m[index] = pFunctionValue;
+        }
 
-//     }
+    }
 
-//     public int[] getM(){
-//         return m;
-//     }
+    public int[] getM(){
+        return m;
+    }
     
-//     // public static void main(String[] args) throws FileNotFoundException {
+    // public static void main(String[] args) throws FileNotFoundException {
 
-//     //     File myFile = new File("hyperloglogmethod/app/src/main/java/hyperloglogmethod/inputRegisters.txt");
-//     //     Scanner mySystemScanner = new Scanner(myFile);
-//     //     while (mySystemScanner.hasNextLine()) {
-//     //         String hexLine = mySystemScanner.nextLine();
-//     //         int n = (int) Long.parseLong(hexLine, 16);
-//     //         Registers.registers(n);
-//     //     }
+    //     File myFile = new File("hyperloglogmethod/app/src/main/java/hyperloglogmethod/inputRegisters.txt");
+    //     Scanner mySystemScanner = new Scanner(myFile);
+    //     while (mySystemScanner.hasNextLine()) {
+    //         String hexLine = mySystemScanner.nextLine();
+    //         int n = (int) Long.parseLong(hexLine, 16);
+    //         Registers.registers(n);
+    //     }
 
-//     //     for (int i : m) {
-//     //         System.out.println(i);
+    //     for (int i : m) {
+    //         System.out.println(i);
             
-//     //     }
+    //     }
 
-//     //     mySystemScanner.close();
+    //     mySystemScanner.close();
 
-//     // }
+    // }
 
-// }
+}
