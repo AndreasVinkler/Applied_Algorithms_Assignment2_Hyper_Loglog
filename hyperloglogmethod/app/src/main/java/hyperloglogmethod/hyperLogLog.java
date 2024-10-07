@@ -4,14 +4,14 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
-public class HyperLogLog {
+public class hyperLogLog {
 
     private Registers registers;
     private int[] stream;
     private final int m = 1024;
     private final double alphaM = 0.7213 / (1.0 + 1.079 / m);
 
-    public HyperLogLog(int[] stream){
+    public hyperLogLog(int[] stream){
 
         registers = new Registers(m);
         this.stream = stream;
@@ -89,7 +89,7 @@ public class HyperLogLog {
             // ***********
 
             // Initialize registers
-            HyperLogLog hyperLogLog = new HyperLogLog(inputStream);
+            hyperLogLog hyperLogLog = new hyperLogLog(inputStream);
 
             // update and process the register
             hyperLogLog.processStream();
