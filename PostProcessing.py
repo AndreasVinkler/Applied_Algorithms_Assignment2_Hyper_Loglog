@@ -28,9 +28,9 @@ def read_results(filename: str)-> \
 
 
 
-if __name__ == '__main__':
-    raw_results: Dict[str,Dict[int,List[float]]] = \
-        read_results('Results.csv')
-    for str, dict in raw_results.items():
-        plotAlgorithms(str, dict)
+# if __name__ == '__main__':
+#     raw_results: Dict[str,Dict[int,List[float]]] = \
+#         read_results('Results.csv')
+#     for str, dict in raw_results.items():
+#         plotAlgorithms(str, dict)
     

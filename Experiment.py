@@ -12,12 +12,14 @@ def run_java(jar: str, arg: str, input: str)->str:
     return output.decode('utf-8')
 
 def createRandomInput(randomSeed: int, length: int)\
-    -> list[int]:
+    -> set[int]:
     rng = np.random.default_rng(randomSeed)
-    listOfRandomIntegers = []
-    length = int(length)
-    listOfRandomIntegers = (rng.integers(1, 2**28, length)).tolist()
-    return listOfRandomIntegers
+    setOfRandomIntegers = set()
+    while len(setOfRandomIntegers) < length:
+        setOfRandomIntegers.add(rng.integers(1, 2**28))
+    print(len(setOfRandomIntegers))
+    return setOfRandomIntegers
+    
     
 def benchmark(input: dict[int, list[int]], algorithm, jar)->dict[int, float]:
     results = {}
@@ -29,8 +31,8 @@ def benchmark(input: dict[int, list[int]], algorithm, jar)->dict[int, float]:
     return results
 
 INSTANCES: List[Tuple[str,str]] = [
-    # ('HyperLogLog', 'hyperloglogmethod/app/build/libs/app.jar'),
-    ('HashSet', 'hashsetmethod/app/build/libs/app.jar')
+    ('HyperLogLog', 'hyperloglogmethod/app/build/libs/app.jar')
+    # ('HashSet', 'hashsetmethod/app/build/libs/app.jar')
 ]
 
 
