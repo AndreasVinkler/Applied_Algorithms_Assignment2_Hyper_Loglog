@@ -16,42 +16,46 @@ def createRandomInput(randomSeed: int, length: int)\
     rng = np.random.default_rng(randomSeed)
     listOfRandomIntegers = []
     length = int(length)
-    listOfRandomIntegers.append(rng.integers(1, 2**28, length))
+    listOfRandomIntegers = (rng.integers(1, 2**28, length)).tolist()
     return listOfRandomIntegers
     
 def benchmark(input: dict[int, list[int]], algorithm, jar)->dict[int, float]:
     results = {}
-    for n,list in input.keys():
-        input_string: str = f'{len(list)}\n' + \
-            ' '.join(map(str,list))
+    for n,integers in input.items():
+        input_string: str = f'{len(integers)}\n' + \
+            ' '.join(map(str,integers))
         result: float = run_java(jar, algorithm, input_string)
         results[n] = result
     return results
 
 INSTANCES: List[Tuple[str,str]] = [
-    ('HyperLogLog', 'hyperloglogmethod/app/build/libs/app.jar'),
+    # ('HyperLogLog', 'hyperloglogmethod/app/build/libs/app.jar'),
     ('HashSet', 'hashsetmethod/app/build/libs/app.jar')
 ]
 
 
 if __name__ == '__main__':
-    with open('SetMethodResults.csv','w') as f:
-        writer = csv.DictWriter(f,fieldnames=["method", "n","Number Of Distinct Elements"])
-        writer.writeheader()
+    
     dictOfInputs = {}
     number = 128 #this is the smallest input
-    randomSeed = 1500
+    randomSeed = 68473
     while number < 10**6:
         dictOfInputs[number] = createRandomInput(randomSeed, number)
         number = number*1.5
-    for algorithm, jar in INSTANCES:
-        resultDict = benchmark(dictOfInputs, algorithm, jar)
-        for (n,elements) in resultDict:
-                writer.writerow({ 
-                    'algorithm' : algorithm,
-                    'n' : n,
-                    'Number Of Distinct Elements' : elements
-                })
+        number = int(number)
+        
+        
+    with open('SetMethodResults.csv','w') as f:
+        writer = csv.DictWriter(f,fieldnames=["method", "n","Number Of Distinct Elements"])
+        writer.writeheader()
+        for algorithm, jar in INSTANCES:
+            resultDict = benchmark(dictOfInputs, algorithm, jar)
+            for n,elements in resultDict.items():
+                    writer.writerow({ 
+                        'method' : algorithm,
+                        'n' : n,
+                        'Number Of Distinct Elements' : elements.strip()
+                    })
         
 
         

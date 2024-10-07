@@ -9,9 +9,11 @@ import java.util.Scanner;
 public class HashSetMethod {
     //the method returning the real number of distinct elements
   public static void main(String[] args) {
+        if("HashSet".equals(args[0])){
         int[] input = readData();
         int output = countDistinct(input);
         System.out.println(output);
+}    
     }
 
     public static int countDistinct(int[] n){

@@ -1,1 +1,24 @@
-setMethod,n,time
+method,n,Number Of Distinct Elements
+HashSet,128,128
+HashSet,192,192
+HashSet,288,288
+HashSet,432,432
+HashSet,648,648
+HashSet,972,971
+HashSet,1458,1457
+HashSet,2187,2186
+HashSet,3280,3279
+HashSet,4920,4919
+HashSet,7380,7379
+HashSet,11070,11068
+HashSet,16605,16603
+HashSet,24907,24904
+HashSet,37360,37356
+HashSet,56040,56034
+HashSet,84060,84047
+HashSet,126090,126054
+HashSet,189135,189066
+HashSet,283702,283557
+HashSet,425553,425226
+HashSet,638329,637560
+HashSet,957493,955817
