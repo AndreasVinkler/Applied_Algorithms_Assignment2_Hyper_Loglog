@@ -45,7 +45,7 @@ if __name__ == '__main__':
         number = int(number)
         
         
-    with open('SetMethodResults.csv','w') as f:
+    with open('Results.csv','w') as f:
         writer = csv.DictWriter(f,fieldnames=["method", "n","Number Of Distinct Elements"])
         writer.writeheader()
         for algorithm, jar in INSTANCES:
