@@ -14,7 +14,19 @@ public class Registers {
 
 
     public int functionF(int x){
-        return ((x*0xbc164501) & 0x7fffffff) >> 21;
+        int correction;
+        if(m.length == 512){
+            correction = 22;
+        }
+        else if(m.length == 1024){
+            correction = 21;
+        }
+        else{
+            correction = 20;
+        }
+
+
+        return ((x*0xbc164501) & 0x7fffffff) >> correction;
     }
 
     public void updateRegister(int n){

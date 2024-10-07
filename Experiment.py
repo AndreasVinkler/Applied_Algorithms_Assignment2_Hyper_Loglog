@@ -30,8 +30,9 @@ def benchmark(input: dict[int, list[int]], algorithm, jar)->dict[int, float]:
     return results
 
 INSTANCES: List[Tuple[str,str]] = [
-    ('HyperLogLog', 'hyperloglogmethod/app/build/libs/app.jar')
-    # ('HashSet', 'hashsetmethod/app/build/libs/app.jar')
+    ('HyperLogLog512', 'hyperloglogmethod/app/build/libs/app.jar'),
+    ('HyperLogLog1024', 'hyperloglogmethod/app/build/libs/app.jar'),
+    ('HyperLogLog2048', 'hyperloglogmethod/app/build/libs/app.jar')
 ]
 
 

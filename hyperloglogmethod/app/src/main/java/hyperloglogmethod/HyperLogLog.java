@@ -92,7 +92,7 @@ public class HyperLogLog {
             // ***********
 
             // Initialize registers
-            HyperLogLog hyperLogLog = new HyperLogLog(inputStream);
+            HyperLogLog hyperLogLog = new HyperLogLog(inputStream,1000000);
 
             // update and process the register
             hyperLogLog.processStream();
@@ -103,7 +103,7 @@ public class HyperLogLog {
 
         }
 
-        if("HyperLogLog".equals(args[0])){
+        if("HyperLogLog512".equals(args[0])){
             Scanner myScanner = new Scanner(System.in);
 
             int amount = Integer.parseInt(myScanner.nextLine());
@@ -115,7 +115,61 @@ public class HyperLogLog {
             }
 
             Hash hashingInit = new Hash();
-            HyperLogLog hyperLogLog = new HyperLogLog(numbers);
+            HyperLogLog hyperLogLog = new HyperLogLog(numbers,512);
+
+            // update an process the register
+            hyperLogLog.processStream();
+
+            // estimate cardinality
+            double output = hyperLogLog.estimateCardinality();
+
+            System.out.println(output);
+
+            myScanner.close();
+
+
+        }
+
+        if("HyperLogLog1024".equals(args[0])){
+            Scanner myScanner = new Scanner(System.in);
+
+            int amount = Integer.parseInt(myScanner.nextLine());
+            int[] numbers = new int[amount];
+
+            for (int i = 0; i < amount; i++) {
+                numbers[i] = myScanner.nextInt();
+                // myScanner.nextLine();
+            }
+
+            Hash hashingInit = new Hash();
+            HyperLogLog hyperLogLog = new HyperLogLog(numbers,1024);
+
+            // update an process the register
+            hyperLogLog.processStream();
+
+            // estimate cardinality
+            double output = hyperLogLog.estimateCardinality();
+
+            System.out.println(output);
+
+            myScanner.close();
+
+
+        }
+
+        if("HyperLogLog2048".equals(args[0])){
+            Scanner myScanner = new Scanner(System.in);
+
+            int amount = Integer.parseInt(myScanner.nextLine());
+            int[] numbers = new int[amount];
+
+            for (int i = 0; i < amount; i++) {
+                numbers[i] = myScanner.nextInt();
+                // myScanner.nextLine();
+            }
+
+            Hash hashingInit = new Hash();
+            HyperLogLog hyperLogLog = new HyperLogLog(numbers,2048);
 
             // update an process the register
             hyperLogLog.processStream();
