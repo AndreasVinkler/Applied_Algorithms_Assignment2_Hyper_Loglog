@@ -62,26 +62,22 @@ def plot_results(data: Dict[str, np.ndarray], pfunction_data: Dict[str, np.ndarr
     # Plot a bar chart (column chart)
     ax.bar(ns, values, color='skyblue', label='Leading Zeros')
 
-    # Extract the P function values from the second dataset
-    p_ns = pfunction_data["data"][:, 0]  # numbers from the second file
-    p_values = pfunction_data["data"][:, 1]  # P function values
+    p_ns = pfunction_data["data"][:, 0] 
+    p_values = pfunction_data["data"][:, 1]
 
-    # Plot the P function as a line
+
     ax.plot(p_ns, p_values, color='red', marker='o', linestyle='-', label="P Function")
 
     ax.set_xlabel('Number')
     ax.set_ylabel('Values (Leading Zeros / P Function)')
     ax.set_title('Leading Zeros Distribution and P Function Line')
 
-    ax.set_xscale('linear')  # You can use 'log' if you want a logarithmic scale
-    ax.set_yscale('log')  # Keep the y-axis on a log scale for better visualization
+    ax.set_xscale('linear')  
+    ax.set_yscale('log')  
 
-    # Add a legend
     ax.legend()
 
-    # Save the figure as an image file
     fig.savefig(filename)
-    # plt.show()
     
 
 

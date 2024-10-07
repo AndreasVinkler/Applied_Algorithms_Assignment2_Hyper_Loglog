@@ -9,10 +9,12 @@ public class HyperLogLog {
 
     private Registers registers;
     private int[] stream;
-    private final int m = 1024;
-    private final double alphaM = 0.7213 / (1.0 + 1.079 / m);
+    private final int m;
+    private final double alphaM;
 
-    public HyperLogLog(int[] stream){
+    public HyperLogLog(int[] stream, int msize){
+        this.m = msize;
+        this.alphaM = 0.7213 / (1.0 + 1.079 / m);
 
         registers = new Registers(m);
         this.stream = stream;
