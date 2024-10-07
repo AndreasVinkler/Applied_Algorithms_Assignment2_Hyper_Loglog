@@ -1,4 +1,4 @@
-# #!/usr/bin/env python3
+#!/usr/bin/env python3
 
 import csv
 from typing import Dict, List
@@ -7,7 +7,6 @@ import matplotlib.pyplot as plt # type: ignore
 
 
 
-# # Read results
 
 def read_results(filename: str) -> Dict[str, np.ndarray]:
     results: Dict[str, np.ndarray] = {}
@@ -23,7 +22,6 @@ def read_results(filename: str) -> Dict[str, np.ndarray]:
             numbers.append(number)
             leading_zeros.append(zeros)
 
-        # Store the data as numpy arrays
         results["data"] = np.array(list(zip(numbers, leading_zeros)))
     
     return results
@@ -40,11 +38,11 @@ def read_pfunction_results(filename: str) -> Dict[str, np.ndarray]:
         
         for row in reader:
             number: int = int(row["number"])
-            p_value: float = float(row["chance"])  # Assuming the column is named "P function"
+            p_value: float = float(row["chance"])  
             numbers.append(number)
             pfunction_values.append(p_value)
 
-        # Store the data as numpy arrays
+
         results["data"] = np.array(list(zip(numbers, pfunction_values)))
     
     return results
@@ -55,11 +53,9 @@ def read_pfunction_results(filename: str) -> Dict[str, np.ndarray]:
 def plot_results(data: Dict[str, np.ndarray], pfunction_data: Dict[str, np.ndarray], filename: str):
     (fig, ax) = plt.subplots()
 
-    # Extract the values from the numpy array
-    ns = data["data"][:, 0]  # numbers
-    values = data["data"][:, 1]  # leading zeros
+    ns = data["data"][:, 0] 
+    values = data["data"][:, 1] 
 
-    # Plot a bar chart (column chart)
     ax.bar(ns, values, color='skyblue', label='Leading Zeros')
 
     p_ns = pfunction_data["data"][:, 0] 
