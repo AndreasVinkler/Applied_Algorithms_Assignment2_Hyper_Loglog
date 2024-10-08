@@ -38,14 +38,19 @@ INSTANCES: List[Tuple[str,str]] = [
 
 if __name__ == '__main__':
     number = 10**6 #this is the smallest input
-    randomSeed = 68473
+    # randomSeed = 68473
     listOfInput = []
+    
+    rng = np.random.default_rng(68473)
+    
     for x in range(100):
-        listOfInput.append(createRandomInput(randomSeed, number))
-        
+        setOfRandomIntegers = set()
+        while len(setOfRandomIntegers) < number:
+            setOfRandomIntegers.add(rng.integers(1, 2**28))
+        listOfInput.append(setOfRandomIntegers)
         
     with open('Results.csv','w') as f:
-        writer = csv.DictWriter(f,fieldnames=["method", "Number Of Distinct Elements"])
+        writer = csv.DictWriter(f,fieldnames=["method", "m", "Number Of Distinct Elements"])
         writer.writeheader()
         for algorithm, jar in INSTANCES:
             m_value = int(''.join(filter(str.isdigit, algorithm)))
@@ -53,6 +58,7 @@ if __name__ == '__main__':
             for number in resultList:
                     writer.writerow({ 
                         "method": algorithm,
+                        "m":  m_value,
                         "Number Of Distinct Elements" : number.strip()
                     })
         
