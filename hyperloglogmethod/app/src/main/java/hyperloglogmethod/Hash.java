@@ -94,7 +94,7 @@ public class Hash{
     }
 
     public ConcurrentHashMap<Integer,Integer> getMap(){
-        // Not atomic, so dont call until all threads have joined
+        // Not atomic!!! MAke sure  we dont call this until all therads have joined
         return map;
     }
 
