@@ -48,13 +48,15 @@ if __name__ == '__main__':
         
         
     with open('Results.csv','w') as f:
-        writer = csv.DictWriter(f,fieldnames=["method", "n","Number Of Distinct Elements"])
+        writer = csv.DictWriter(f,fieldnames=["method", "m", "n","Number Of Distinct Elements"])
         writer.writeheader()
         for algorithm, jar in INSTANCES:
+            m_value = int(''.join(filter(str.isdigit, algorithm)))
             resultDict = benchmark(dictOfInputs, algorithm, jar)
             for n,elements in resultDict.items():
                     writer.writerow({ 
                         'method' : algorithm,
+                        'm': m_value,
                         'n' : n,
                         'Number Of Distinct Elements' : elements.strip()
                     })
