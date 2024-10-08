@@ -20,13 +20,13 @@ def createRandomInput(randomSeed: int, length: int)\
     return setOfRandomIntegers
     
     
-def benchmark(input: dict[int, list[int]], algorithm, jar)->dict[int, float]:
-    results = {}
-    for n,integers in input.items():
-        input_string: str = f'{len(integers)}\n' + \
-            ' '.join(map(str,integers))
+def benchmark(input: list[set[int]], algorithm, jar)->list[float]:
+    results = []
+    for set in input:
+        input_string: str = f'{len(set)}\n' + \
+            ' '.join(map(str,set))
         result: float = run_java(jar, algorithm, input_string)
-        results[n] = result
+        results.append(result) 
     return results
 
 INSTANCES: List[Tuple[str,str]] = [
@@ -37,28 +37,23 @@ INSTANCES: List[Tuple[str,str]] = [
 
 
 if __name__ == '__main__':
-    
-    dictOfInputs = {}
-    number = 128 #this is the smallest input
+    number = 10**6 #this is the smallest input
     randomSeed = 68473
-    while number < 10**6:
-        dictOfInputs[number] = createRandomInput(randomSeed, number)
-        number = number*1.25
-        number = int(number)
+    listOfInput = []
+    for x in range(100):
+        listOfInput.append(createRandomInput(randomSeed, number))
         
         
     with open('Results.csv','w') as f:
-        writer = csv.DictWriter(f,fieldnames=["method", "m", "n","Number Of Distinct Elements"])
+        writer = csv.DictWriter(f,fieldnames=["method", "Number Of Distinct Elements"])
         writer.writeheader()
         for algorithm, jar in INSTANCES:
             m_value = int(''.join(filter(str.isdigit, algorithm)))
-            resultDict = benchmark(dictOfInputs, algorithm, jar)
-            for n,elements in resultDict.items():
+            resultList = benchmark(listOfInput, algorithm, jar)
+            for number in resultList:
                     writer.writerow({ 
-                        'method' : algorithm,
-                        'm': m_value,
-                        'n' : n,
-                        'Number Of Distinct Elements' : elements.strip()
+                        "method": algorithm,
+                        "Number Of Distinct Elements" : number.strip()
                     })
         
 
